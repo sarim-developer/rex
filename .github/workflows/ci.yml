@@ -1,0 +1,38 @@
+name: REX acceptance
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  native-and-browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: wasm32-unknown-unknown
+          components: rustfmt, clippy
+      - uses: Swatinem/rust-cache@v2
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: python3 scripts/package-sdk.py --check
+      - run: cargo fmt --all --check
+      - run: cargo test --workspace --locked
+      - run: cargo clippy --workspace --all-targets --locked -- -D warnings
+      - run: cargo clippy -p multipage --features test-api --target wasm32-unknown-unknown --locked -- -D warnings
+      - run: cargo install trunk --version 0.22.2 --locked
+      - run: cargo install wasm-bindgen-cli --version 0.2.130 --locked
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:browser
+      - run: cargo build -p rex-cli --locked
+      - run: python3 tests/cli/acceptance.py
+      - run: python3 scripts/release.py --output "$RUNNER_TEMP/rex-release"
+      - run: python3 tests/cli/distribution.py "$RUNNER_TEMP/rex-release"
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: browser-failure-results
+          path: test-results/

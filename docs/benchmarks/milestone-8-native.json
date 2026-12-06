@@ -1,0 +1,58 @@
+{
+  "date": "2026-12-06",
+  "platform": "macOS arm64",
+  "cpu": "Apple M4",
+  "rustc": "rustc 1.92.0 (ded5c06cf 2025-12-08)",
+  "command": "cargo bench -p rex --bench production --offline",
+  "profile": {
+    "opt_level": "s",
+    "lto": true,
+    "codegen_units": 1
+  },
+  "cargo_lock_sha256": "d25ce6468c1244b077056bf9fbcb69ae99e7a481ac8d685d31e405aac0ba243a",
+  "notes": "Single run on a shared development host; 100 warmups and 25 samples. Excludes browser/network; not a capacity or regression guarantee.",
+  "results": [
+    {
+      "name": "diff_100_unchanged",
+      "iterations_per_sample": 1000,
+      "samples": 25,
+      "median_ns": 12475.0,
+      "p95_ns": 17375.2
+    },
+    {
+      "name": "diff_100_rotate",
+      "iterations_per_sample": 1000,
+      "samples": 25,
+      "median_ns": 55130.7,
+      "p95_ns": 55880.5
+    },
+    {
+      "name": "diff_100_reverse",
+      "iterations_per_sample": 1000,
+      "samples": 25,
+      "median_ns": 40216.1,
+      "p95_ns": 40797.5
+    },
+    {
+      "name": "html_100_rows",
+      "iterations_per_sample": 1000,
+      "samples": 25,
+      "median_ns": 4811.1,
+      "p95_ns": 4871.8
+    },
+    {
+      "name": "hydration_html_100_rows",
+      "iterations_per_sample": 1000,
+      "samples": 25,
+      "median_ns": 5609.0,
+      "p95_ns": 5810.8
+    },
+    {
+      "name": "resolve_100_routes",
+      "iterations_per_sample": 10000,
+      "samples": 25,
+      "median_ns": 695.5,
+      "p95_ns": 701.3
+    }
+  ]
+}

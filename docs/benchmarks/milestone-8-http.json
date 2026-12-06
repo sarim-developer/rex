@@ -1,0 +1,32 @@
+{
+  "platform": "macOS-27.0-arm64-arm-64bit-Mach-O",
+  "machine": "arm64",
+  "url_path": "/dashboard?initial=7",
+  "transport": "loopback HTTP/1 warm persistent connections",
+  "results": [
+    {
+      "clients": 1,
+      "measured_requests": 500,
+      "warmup_requests": 5,
+      "elapsed_seconds_including_warmup": 0.0593,
+      "requests_per_second_including_warmup": 8511.9,
+      "median_ms": 0.1144,
+      "p95_ms": 0.1313,
+      "p99_ms": 0.156
+    },
+    {
+      "clients": 8,
+      "measured_requests": 500,
+      "warmup_requests": 40,
+      "elapsed_seconds_including_warmup": 0.0349,
+      "requests_per_second_including_warmup": 15485.9,
+      "median_ms": 0.4793,
+      "p95_ms": 0.7968,
+      "p99_ms": 1.0087
+    }
+  ],
+  "date": "2026-12-06",
+  "cpu": "Apple M4",
+  "build": "cargo build -p multipage --release --offline; workspace opt-level s, LTO, one codegen unit",
+  "notes": "Single short run on the local development host. Python load generator is part of measurement; throughput includes client warmup requests. No TLS/database/browser. Not production capacity certification."
+}

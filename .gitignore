@@ -1,0 +1,8 @@
+/target/
+/dist/
+/.archive/
+/node_modules/
+/test-results/
+/playwright-report/
+/.rex/
+/.rex-cli.lock

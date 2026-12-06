@@ -1,0 +1,5 @@
+[build]
+target = "index.html"
+dist = "../../dist/multipage"
+[serve]
+port = 8081

@@ -1,0 +1,23 @@
+[Unit]
+Description=REX application
+After=network.target
+
+[Service]
+Type=simple
+User=rex
+Group=rex
+WorkingDirectory=/opt/rex/current
+ExecStart=/opt/rex/current/server/application
+Environment=REX_HOST=127.0.0.1
+Environment=PORT=3000
+Restart=on-failure
+RestartSec=2
+KillSignal=SIGTERM
+TimeoutStopSec=15
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,11 @@
+[package]
+name = "rex-build"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[dependencies]
+rex-router.workspace = true
+syn.workspace = true
+serde.workspace = true
+serde_json.workspace = true

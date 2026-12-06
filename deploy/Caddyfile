@@ -1,0 +1,4 @@
+# Replace this example hostname and run Caddy separately from the REX process.
+example.com {
+    reverse_proxy 127.0.0.1:3000
+}
